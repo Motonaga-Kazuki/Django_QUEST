@@ -1,0 +1,14 @@
+{% extends "base/diary_base.html" %}
+{% block body %}
+
+<ul>
+    {% for page in page_list %} <!--繰り返し処理-->
+        <li>{{ page.page_date }}: 
+            <a href={% url 'diary:page_detail' page.id %}>{{ page.title }}</a>
+        </li><!--日記のタイトルと日付を表示-->
+    {% empty %}
+        <div>日記のページが１つもありません。</div>
+    {% endfor %}
+</ul>
+
+{% endblock %}
